@@ -1,0 +1,6 @@
+**Summary:** Large language models generate text by leveraging transformer-based architectures trained on vast datasets to predict subsequent tokens.
+
+**Keywords:**
+1. Transformer architecture
+2. Text generation
+3. Token prediction

@@ -1,0 +1,67 @@
+# Shared Docker setup across modules (Ollama + Python tools image).
+# Models live inside Docker volumes (not on the Mac host).
+#
+# From the course root:
+#   docker compose -f shared/docker-compose.yml up -d ollama
+# Or from this folder:
+#   cd shared && docker compose up -d ollama
+#   docker compose run --rm ollama-init
+#   docker compose --profile tools build ex-python
+
+name: transformersllmsragandagents-fromtheorytoproduction
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: upc-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  # Download the Week 1 models into the ollama_data volume
+  ollama-init:
+    image: curlimages/curl:8.5.0
+    depends_on:
+      - ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "Waiting for Ollama..."
+        until curl -sf http://ollama:11434/api/tags >/dev/null; do sleep 1; done
+        echo "Pulling ministral-3:8b..."
+        curl -sf http://ollama:11434/api/pull -d '{"name":"ministral-3:8b"}'
+        echo
+        echo "Pulling llama3.2..."
+        curl -sf http://ollama:11434/api/pull -d '{"name":"llama3.2"}'
+        echo
+        echo "Installed models:"
+        curl -sf http://ollama:11434/api/tags
+    restart: "no"
+
+  # Python image for exercises 1, 2 and 4 (tokenizers / transformers / OpenAI client)
+  # HF downloads go into the hf_cache volume, not ~/.cache on the Mac.
+  # Workspace mount is the course root (parent of shared/).
+  ex-python:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.python
+    working_dir: /workspace
+    volumes:
+      - ../:/workspace
+      - hf_cache:/root/.cache/huggingface
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+      - TOKENIZERS_PARALLELISM=false
+      - HF_HUB_DISABLE_XET=1
+    # Reach host-published Ollama (11434) from one-off `compose run` containers.
+    # Compose v2 `run` no longer accepts --network / --add-host flags.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles: ["tools"]
+
+volumes:
+  ollama_data:
+  hf_cache:

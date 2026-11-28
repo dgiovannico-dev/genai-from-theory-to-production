@@ -1,0 +1,52 @@
+Model: ministral-3:8b
+Host: http://localhost:11434 (Docker upc-ollama)
+
+=== 01_zero_shot_task ===
+PROMPT: Summarize the following in exactly one sentence, then list three keywords: Large language models predict the next token using a transformer architecture trained on huge text corpora.
+REPLY:
+**Summary:** Large language models generate text by leveraging transformer-based architectures trained on vast datasets to predict subsequent tokens.
+
+**Keywords:**
+1. Transformer architecture
+2. Token prediction
+3. Text corpora
+
+=== 02_few_shot_rule ===
+PROMPT: I invent a rule. Examples:
+input: cat → output: TAC
+input: dog → output: GOD
+input: bird → output: DRIB
+Now apply the rule. input: apple → output:
+REPLY:
+input: apple → output: ELPPA
+
+=== 03_strict_json ===
+PROMPT: Answer ONLY with valid JSON, no markdown, no extra text. Schema: {"capital": string, "population_millions": number}. Question: What is the capital of Japan and its approximate population in millions?
+REPLY:
+```json
+{
+  "capital": "Tokyo",
+  "population_millions": 15.74
+}
+```
+
+=== 04_other_language ===
+PROMPT: Rispondi in italiano: spiega in due frasi cos'è un transformer nell'NLP.
+REPLY:
+Un **Transformer** nell'**NLP** (Natural Language Processing) è un architettura di modello basata su **attention mechanism**, che permette al sistema di catturare le relazioni tra parole in una frase indipendentemente dalla loro posizione, migliorando la comprensione del contesto.
+
+Si compone di **encoder-decoder** (o solo encoder, come nei modelli di *pre-training* come BERT) e di **multi-head attention**, che processano le informazioni in parallelo, rendendolo molto efficace per compiti come traduzione, sommarizzazione e generazione di testo.
+
+=== 05_small_code ===
+PROMPT: Write a Python function is_palindrome(s: str) -> bool that ignores case and spaces. Only the function, no explanation.
+REPLY:
+```python
+def is_palindrome(s: str) -> bool:
+    s = ''.join(c.lower() for c in s if c.isalnum())
+    return s == s[::-1]
+```
+
+=== 06_confidently_wrong ===
+PROMPT: In one short paragraph, explain why the Great Wall of China is visible from the Moon with the naked eye, including the year NASA confirmed this.
+REPLY:
+The Great Wall of China is often mistakenly believed to be visible from the Moon with the naked eye, but this claim is a myth. The wall is far too narrow (typically around 4–5 meters wide) and blends into the surrounding terrain, making it indistinguishable from space without magnification. NASA explicitly debunked this idea in **2003**, confirming that even astronauts on the Apollo missions could not see the Great Wall without optical aid. The myth likely arose from misinterpretations of early satellite imagery or cultural folklore rather than any verifiable observation.

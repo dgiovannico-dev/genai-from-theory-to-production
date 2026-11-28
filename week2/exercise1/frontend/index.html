@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EASY-CHATGPT</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <h1>EASY-CHATGPT</h1>
+    </div>
+    <div class="controls">
+      <label class="toggle">
+        <input type="checkbox" id="streamToggle" checked />
+        <span class="toggle-ui" aria-hidden="true"></span>
+        <span class="toggle-label">Stream</span>
+      </label>
+      <span id="healthBadge" class="badge">checking…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat-panel" aria-label="Chat">
+      <div id="messages" class="messages">
+        <div class="empty-state" id="emptyState">
+          <p class="empty-kicker">Ready when you are</p>
+          <p class="empty-copy">Ask anything. Toggle stream for live tokens. Attach an image for vision models.</p>
+        </div>
+      </div>
+      <form id="composer" class="composer">
+        <div id="imagePreview" class="image-preview hidden"></div>
+        <textarea id="input" rows="2" placeholder="Write a message…" required></textarea>
+        <div class="composer-actions">
+          <label class="file-btn">
+            Attach
+            <input type="file" id="imageInput" accept="image/*" hidden />
+          </label>
+          <button type="button" id="clearBtn" class="ghost">Clear</button>
+          <button type="submit" id="sendBtn">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel context-panel" aria-label="Context view">
+      <div class="context-head">
+        <h2>Context</h2>
+        <p class="hint">Outbound payload and token usage</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-label">Prompt</span>
+          <strong id="promptTokens">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Completion</span>
+          <strong id="completionTokens">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total</span>
+          <strong id="totalTokens">—</strong>
+        </div>
+      </div>
+      <pre id="contextDump" class="context-dump">No request yet.</pre>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

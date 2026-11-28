@@ -1,0 +1,4 @@
+Hello.
+---
+usage        : CompletionUsage(completion_tokens=3, prompt_tokens=37, total_tokens=40, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=0, image_tokens=None, text_tokens=None))
+finish_reason: stop

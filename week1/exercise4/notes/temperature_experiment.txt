@@ -1,0 +1,20 @@
+temperature=0.0
+Hello!
+usage: CompletionUsage(completion_tokens=3, prompt_tokens=18, total_tokens=21, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=17, image_tokens=None, text_tokens=None))
+finish_reason: stop
+---
+temperature=0.0
+Hello!
+usage: CompletionUsage(completion_tokens=3, prompt_tokens=18, total_tokens=21, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=17, image_tokens=None, text_tokens=None))
+finish_reason: stop
+---
+temperature=1.5
+Hi! How’s your day?
+usage: CompletionUsage(completion_tokens=8, prompt_tokens=18, total_tokens=26, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=17, image_tokens=None, text_tokens=None))
+finish_reason: stop
+---
+temperature=1.5
+Hello there!
+usage: CompletionUsage(completion_tokens=4, prompt_tokens=18, total_tokens=22, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetails(audio_tokens=None, cache_write_tokens=None, cached_tokens=17, image_tokens=None, text_tokens=None))
+finish_reason: stop
+---

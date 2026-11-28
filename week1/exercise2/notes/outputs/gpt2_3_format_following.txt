@@ -1,0 +1,5 @@
+Reply with JSON: {"city": "Paris"}
+
+The following code snippet shows the results of the query:
+
+{ "city": "Paris", "country": "France", "countryCode": "1", "countryName": "Paris", "countryNameShort": "Paris",

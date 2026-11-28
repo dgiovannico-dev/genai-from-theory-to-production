@@ -1,0 +1,6 @@
+```json
+{
+  "capital": "Tokyo",
+  "population_millions": 15.74
+}
+```

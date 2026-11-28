@@ -1,0 +1,1 @@
+input: apple → output: ELPPA

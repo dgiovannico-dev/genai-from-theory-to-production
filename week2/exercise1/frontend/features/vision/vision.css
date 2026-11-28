@@ -1,0 +1,26 @@
+.image-preview {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.45rem 0.55rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.45);
+  animation: rise 0.3s var(--ease) both;
+}
+
+.image-preview img {
+  height: 48px;
+  width: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.image-preview .ghost {
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+}

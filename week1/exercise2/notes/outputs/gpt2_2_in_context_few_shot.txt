@@ -1,0 +1,6 @@
+email: "Server is down" → urgent
+email: "Send me the Q3 report when you have time" → routine
+email: "Need approval on the budget by EOD" → urgent
+email: "Send me the Q3 report when you have time" → routine
+email: "Send me the Q3 report when you have time" → routine
+email: "Send me the Q3 report when you have time"
