@@ -30,7 +30,7 @@ case "$cmd" in
     ;;
   ex3)
     if [[ "${1:-}" == "--script" ]]; then
-      # Reach host-published Ollama via extra_hosts on the ex-python service.
+      # Mac-safe: hit the published Ollama port on the host (not Linux --network host).
       docker compose --profile tools run --rm \
         -e OLLAMA_HOST=http://host.docker.internal:11434 \
         ex-python \
@@ -40,7 +40,7 @@ case "$cmd" in
     fi
     ;;
   ex4)
-    # Override .env localhost; talk to host-published Ollama (port 11434).
+    # .env may say localhost; -e wins because load_dotenv does not override.
     docker compose --profile tools run --rm \
       -e OPENAI_ENDPOINT=http://host.docker.internal:11434/v1 \
       -e OPENAI_API_KEY=ollama \

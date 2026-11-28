@@ -10,12 +10,9 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](shared/docker-compose.yml)
 [![Ollama](https://img.shields.io/badge/Ollama-local-000000?style=flat-square)](shared/docker-compose.yml)
 
-Week 1 workspace: tokenize → base vs aligned → local Ministral → OpenAI-compatible calls.  
-Week 2 start: EASY-CHATGPT proxy.
+Week 1 workspace: tokenize → base vs aligned → local Ministral → OpenAI-compatible calls → EASY-CHATGPT proxy.
 
-[Shared infra](shared/README.md) · [Week 1 · Ex1](week1/exercise1/README.md) · [Week 2 · Ex1](week2/exercise1/README.md)
-
-**Repository:** [github.com/dgiovannico-dev/genai-from-theory-to-production](https://github.com/dgiovannico-dev/genai-from-theory-to-production)
+[Shared infra](shared/README.md) · [Exercise 1](week1/exercise1/README.md) · [Exercise 5](week1/exercise5/README.md)
 
 </div>
 
@@ -28,7 +25,7 @@ Models stay in Docker volumes (`ollama_data`, `hf_cache`) so the Mac home cache 
 | Principle | What you get |
 |-----------|----------------|
 | **Shared infra** | One Compose stack under `shared/` for Ollama + `ex-python` |
-| **Artemis paths** | `week1/exercise1` … `week1/exercise4`, `week2/exercise1` |
+| **Per-exercise folders** | Scripts, notebooks, and notes next to each task |
 | **Env-only secrets** | `.env` for API/model config; never committed |
 | **Path hygiene** | Course folder uses a dash before `FROM` — Docker bind mounts break on `:` |
 
@@ -37,18 +34,17 @@ Models stay in Docker volumes (`ollama_data`, `hf_cache`) so the Mac home cache 
 ## Folder layout
 
 ```
-genai-from-theory-to-production/
-├── shared/                 # cross-week infra
+TRANSFORMERS, LLMS, RAG AND AGENTS - FROM THEORY TO PRODUCTION/
+├── shared/                    # Docker Ollama + ex-python helpers
 │   ├── docker-compose.yml
 │   ├── docker/Dockerfile.python
 │   └── scripts/docker-run.sh
-├── week1/
-│   ├── exercise1/          # tokenize
-│   ├── exercise2/          # base vs aligned
-│   ├── exercise3/          # run local model
-│   └── exercise4/          # call the LLM
-└── week2/
-    └── exercise1/          # EASY-CHATGPT
+└── week1/
+    ├── exercise1/             # tokenize — src/ · notebooks/ · notes/
+    ├── exercise2/             # base vs aligned
+    ├── exercise3/             # run local model
+    ├── exercise4/             # call the LLM — src/ · scripts/
+    └── exercise5/             # EASY-CHATGPT
 ```
 
 ---
@@ -58,12 +54,19 @@ genai-from-theory-to-production/
 **Prerequisites:** Docker Desktop (recommended).
 
 ```bash
-git clone https://github.com/dgiovannico-dev/genai-from-theory-to-production.git
-cd genai-from-theory-to-production
-
+# From the course root
 ./shared/scripts/docker-run.sh up
 ./shared/scripts/docker-run.sh pull-models
 ./shared/scripts/docker-run.sh build-python
+```
+
+Or from `shared/`:
+
+```bash
+cd shared
+docker compose up -d ollama
+docker compose run --rm ollama-init
+docker compose --profile tools build ex-python
 ```
 
 | Piece | Role |
@@ -84,28 +87,49 @@ Details: [shared/README.md](shared/README.md).
 | 2 | [`week1/exercise2`](week1/exercise2/) | GPT-2 vs Qwen3-1.7B on four prompts | `./shared/scripts/docker-run.sh ex2` |
 | 3 | [`week1/exercise3`](week1/exercise3/) | Chat with Ministral 3 via Ollama | `./shared/scripts/docker-run.sh ex3` |
 | 4 | [`week1/exercise4`](week1/exercise4/) | Chat Completions from Python / curl | `./shared/scripts/docker-run.sh ex4` |
+| 5 | [`week1/exercise5`](week1/exercise5/) | FastAPI + vanilla JS chat proxy | `docker compose up --build -d` → :6661 |
+
+### Exercise 1 — tokenize
+
+```bash
+./shared/scripts/docker-run.sh ex1
+```
+
+### Exercise 2 — base vs aligned (Hugging Face)
+
+```bash
+./shared/scripts/docker-run.sh build-python   # once
+./shared/scripts/docker-run.sh ex2            # → notes/outputs/
+```
+
+### Exercise 3 — Ministral on Ollama
+
+```bash
+./shared/scripts/docker-run.sh up
+docker exec upc-ollama ollama pull ministral-3:8b   # or :14b if RAM allows
+./shared/scripts/docker-run.sh ex3
+```
 
 ### Exercise 3 — scripted trials (optional)
 
 ```bash
 ./shared/scripts/docker-run.sh ex3 --script
+# or: python week1/exercise3/src/run_local_model.py
 ```
 
 ### Exercise 4 — call from code
 
-`.env` → `http://localhost:11434/v1`, `MODEL=ministral-3:8b`:
+`.env` → `http://localhost:11434/v1`, `MODEL=ministral-3:8b` (same weights as Ex3):
 
 ```bash
 ./shared/scripts/docker-run.sh ex4
-# or: cd week1/exercise4 && python src/call.py && bash scripts/call.sh
+# or from the exercise folder: python src/call.py && bash scripts/call.sh
 ```
 
----
-
-## Week 2 · Exercise 1 — EASY-CHATGPT
+### Exercise 5 — EASY-CHATGPT
 
 ```bash
-cd week2/exercise1
+cd "week1/exercise5"
 cp .env.example .env
 docker compose up --build -d
 # open http://localhost:6661
@@ -117,12 +141,12 @@ docker compose up --build -d
 
 | Exercise | Notebook |
 |----------|----------|
-| Week 1 · 1 | `week1/exercise1/notebooks/exercise_01_tokenize.ipynb` |
-| Week 1 · 2 | `week1/exercise2/notebooks/exercise_02_base_vs_aligned.ipynb` |
-| Week 1 · 3 | `week1/exercise3/notebooks/exercise_03_run_local_model.ipynb` |
-| Week 1 · 4 | `week1/exercise4/notebooks/exercise_04_call_the_llm.ipynb` |
+| 1 | `week1/exercise1/notebooks/exercise_01_tokenize.ipynb` |
+| 2 | `week1/exercise2/notebooks/exercise_02_base_vs_aligned.ipynb` |
+| 3 | `week1/exercise3/notebooks/exercise_03_run_local_model.ipynb` |
+| 4 | `week1/exercise4/notebooks/exercise_04_call_the_llm.ipynb` |
 
-Each exercise keeps `src/` (scripts), `notebooks/`, and `notes/`.
+Each exercise keeps `src/` (scripts), `notebooks/`, and `notes/`. Open notebooks from the exercise folder (or set the kernel cwd there) so `.env` and `notes/` resolve. Exercises 1–2 need `transformers` (and `torch` for 2). Exercises 3–4 need Ollama on `localhost:11434`.
 
 ---
 
@@ -130,7 +154,7 @@ Each exercise keeps `src/` (scripts), `notebooks/`, and `notes/`.
 
 - Apple Silicon: Ollama runs on CPU inside Docker Desktop.
 - Weights: `ollama_data` (Ollama) · `hf_cache` (`ex-python`).
-- Prefer Compose `ex-python` for Week 1 Ex1–2 so tokenizers/weights land in `hf_cache`.
+- Prefer Compose `ex-python` for Ex1–2 so tokenizers/weights land in `hf_cache`.
 
 ---
 

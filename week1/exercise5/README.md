@@ -12,7 +12,7 @@
 
 Vanilla HTML/CSS/JS UI with Markdown replies, context panel (payload + tokens), SSE streaming, and optional image attach.
 
-[Course root](../../../README.md) · [Backend](backend/) · [Frontend](frontend/)
+[Course root](../../README.md) · [Backend](backend/) · [Frontend](frontend/)
 
 </div>
 
@@ -35,7 +35,7 @@ Default LLM on this machine: Docker Ollama (`llama3.2`) via `host.docker.interna
 ## Quick start
 
 ```bash
-cd "week2/exercise1"
+cd "week1/exercise5"
 cp .env.example .env
 docker compose up --build -d
 ```

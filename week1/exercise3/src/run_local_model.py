@@ -133,7 +133,7 @@ def main() -> None:
         print(f"(saved {out.relative_to(EX_ROOT)})")
 
     print("\n" + "=" * 70)
-    print(f"Done. Replies under {NOTES}")
+    print(f"Replies under {NOTES}")
     print("=" * 70)
 
 

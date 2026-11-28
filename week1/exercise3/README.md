@@ -6,13 +6,13 @@
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Author](https://img.shields.io/badge/Author-Danilo%20Giovannico-0B6E4F?style=flat-square)](https://github.com/dgiovannico-dev)
-[![Ollama](https://img.shields.io/badge/Ollama-local-000000?style=flat-square)](../../../shared/docker-compose.yml)
+[![Ollama](https://img.shields.io/badge/Ollama-local-000000?style=flat-square)](../../shared/docker-compose.yml)
 [![Ministral](https://img.shields.io/badge/Model-ministral--3%3A8b-5C2D91?style=flat-square)](https://ollama.com/)
-[![Docker](https://img.shields.io/badge/Docker-upc--ollama-2496ED?style=flat-square&logo=docker&logoColor=white)](../../../shared/docker-compose.yml)
+[![Docker](https://img.shields.io/badge/Docker-upc--ollama-2496ED?style=flat-square&logo=docker&logoColor=white)](../../shared/docker-compose.yml)
 
 Interactive chat + a Python runner that saves the six trials under `notes/`.
 
-[Course root](../../../README.md) · [Notes](notes/) · [Script](src/run_local_model.py) · [Notebook](notebooks/exercise_03_run_local_model.ipynb)
+[Course root](../../README.md) · [Notes](notes/) · [Script](src/run_local_model.py) · [Notebook](notebooks/exercise_03_run_local_model.ipynb)
 
 </div>
 

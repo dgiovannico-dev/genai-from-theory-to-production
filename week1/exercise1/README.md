@@ -7,11 +7,11 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Author](https://img.shields.io/badge/Author-Danilo%20Giovannico-0B6E4F?style=flat-square)](https://github.com/dgiovannico-dev)
 [![Hugging Face](https://img.shields.io/badge/tokenizers-Hugging%20Face-FFD21E?style=flat-square)](https://huggingface.co/)
-[![Docker](https://img.shields.io/badge/Docker-ex--python-2496ED?style=flat-square&logo=docker&logoColor=white)](../../../shared/docker-compose.yml)
+[![Docker](https://img.shields.io/badge/Docker-ex--python-2496ED?style=flat-square&logo=docker&logoColor=white)](../../shared/docker-compose.yml)
 
 Load a Hugging Face tokenizer and see what the model actually reads — no model weights, no GPU, no API key.
 
-[Course root](../../../README.md) · [Notes](notes/) · [Notebook](notebooks/exercise_01_tokenize.ipynb)
+[Course root](../../README.md) · [Notes](notes/) · [Notebook](notebooks/exercise_01_tokenize.ipynb)
 
 </div>
 

@@ -8,11 +8,11 @@
 [![Author](https://img.shields.io/badge/Author-Danilo%20Giovannico-0B6E4F?style=flat-square)](https://github.com/dgiovannico-dev)
 [![GPT-2](https://img.shields.io/badge/Base-GPT--2%20124M-orange?style=flat-square)](https://huggingface.co/gpt2)
 [![Qwen3](https://img.shields.io/badge/Aligned-Qwen3--1.7B-blue?style=flat-square)](https://huggingface.co/Qwen/Qwen3-1.7B)
-[![Docker](https://img.shields.io/badge/Docker-ex--python-2496ED?style=flat-square&logo=docker&logoColor=white)](../../../shared/docker-compose.yml)
+[![Docker](https://img.shields.io/badge/Docker-ex--python-2496ED?style=flat-square&logo=docker&logoColor=white)](../../shared/docker-compose.yml)
 
 Both models are decoder-only transformers. Post-training (SFT + preference methods) is what changes the behaviour.
 
-[Course root](../../../README.md) · [Notes](notes/observations.md) · [Outputs](notes/outputs/) · [Notebook](notebooks/exercise_02_base_vs_aligned.ipynb)
+[Course root](../../README.md) · [Notes](notes/observations.md) · [Outputs](notes/outputs/) · [Notebook](notebooks/exercise_02_base_vs_aligned.ipynb)
 
 </div>
 

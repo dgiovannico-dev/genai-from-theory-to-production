@@ -52,14 +52,12 @@ services:
     volumes:
       - ../:/workspace
       - hf_cache:/root/.cache/huggingface
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       - HF_HOME=/root/.cache/huggingface
       - TOKENIZERS_PARALLELISM=false
       - HF_HUB_DISABLE_XET=1
-    # Reach host-published Ollama (11434) from one-off `compose run` containers.
-    # Compose v2 `run` no longer accepts --network / --add-host flags.
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     profiles: ["tools"]
 
 volumes:

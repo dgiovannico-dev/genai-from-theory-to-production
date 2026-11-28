@@ -6,5 +6,4 @@
 .DS_Store
 **/.pytest_cache/
 **/.ipynb_checkpoints/
-report/
-.cursor/
+week1/report/

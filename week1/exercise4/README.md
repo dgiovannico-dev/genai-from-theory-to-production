@@ -7,12 +7,12 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Author](https://img.shields.io/badge/Author-Danilo%20Giovannico-0B6E4F?style=flat-square)](https://github.com/dgiovannico-dev)
 [![OpenAI SDK](https://img.shields.io/badge/SDK-openai-412991?style=flat-square)](src/call.py)
-[![Ollama](https://img.shields.io/badge/Endpoint-localhost%3A11434-000000?style=flat-square)](../../../shared/docker-compose.yml)
+[![Ollama](https://img.shields.io/badge/Endpoint-localhost%3A11434-000000?style=flat-square)](../../shared/docker-compose.yml)
 [![Ministral](https://img.shields.io/badge/Model-ministral--3%3A8b-5C2D91?style=flat-square)](.env.example)
 
 After Exercise 3, call the model over HTTP. Only `.env` changes between local and cloud.
 
-[Course root](../../../README.md) · [Notes](notes/) · [Notebook](notebooks/exercise_04_call_the_llm.ipynb)
+[Course root](../../README.md) · [Notes](notes/) · [Notebook](notebooks/exercise_04_call_the_llm.ipynb)
 
 </div>
 

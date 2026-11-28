@@ -23,4 +23,4 @@ One limitation I noticed was JSON purity. I asked for raw JSON only, but the rep
 
 Tokyo population came out as `15.74`, which looks too low next to the metro estimates people usually quote.
 
-While correcting the myth it still threw in a very specific “NASA, 2003” claim. The main point (it is a myth) was right, but that detail felt over-confident.
+While correcting the myth it still threw in a very specific “NASA, 2005” claim. The main point (it is a myth) was right, but that detail felt over-confident.

@@ -1,3 +1,3 @@
-Un **transformer** nell'**NLP** (Natural Language Processing) è un'architettura di modello di apprendimento automatico che utilizza **self-attention** per analizzare le relazioni tra parole in una sequenza, consentendo al modello di catturare contesti complessi in modo più efficace rispetto ai metodi tradizionali.
+Un **Transformer** nell'ambito dell'**NLP (Natural Language Processing)** è un architettura di modello di apprendimento profondo che utilizza **self-attention** per analizzare le relazioni tra parole in una sequenza, consentendo al modello di catturare dipendenze a lunga distanza senza limiti di lunghezza fissa.
 
-Si basa su **encoder-decoder** (o solo encoder) e su **multi-head attention**, che gli permettono di processare testi in parallelo e di generare output come traduzioni, riassunti o risposte coerenti con il significato globale del testo.
+È stato introdotto nel 2017 dal paper *"Attention Is All You Need"* e ha rivoluzionato il campo, diventando la base di modelli come **BERT**, **GPT** e **T5**, grazie alla sua efficienza e capacità di comprendere il contesto linguistico in modo più flessibile rispetto ai modelli precedenti.

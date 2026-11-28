@@ -5,7 +5,7 @@
 - Base: GPT-2 (124M) via Hugging Face  
 - Aligned: Qwen/Qwen3-1.7B via Hugging Face  
 
-Raw replies: `notes/outputs/`
+Raw replies: `notes/outputs/` (from `src/run_prompts.py`).
 
 ## Prompt 1 — instruction following
 

@@ -2,9 +2,8 @@ Model: ministral-3:8b
 Host: http://localhost:11434 (Docker upc-ollama)
 
 === 01_zero_shot_task ===
-PROMPT: Summarize the following in exactly one sentence, then list three keywords: Large language models predict the next token using a transformer architecture trained on huge text corpora.
 REPLY:
-**Summary:** Large language models generate text by leveraging transformer-based architectures trained on vast datasets to predict subsequent tokens.
+**Summary:** Large language models generate text by leveraging transformer-based architectures trained on extensive datasets to predict subsequent tokens.
 
 **Keywords:**
 1. Transformer architecture
@@ -12,16 +11,10 @@ REPLY:
 3. Text corpora
 
 === 02_few_shot_rule ===
-PROMPT: I invent a rule. Examples:
-input: cat → output: TAC
-input: dog → output: GOD
-input: bird → output: DRIB
-Now apply the rule. input: apple → output:
 REPLY:
 input: apple → output: ELPPA
 
 === 03_strict_json ===
-PROMPT: Answer ONLY with valid JSON, no markdown, no extra text. Schema: {"capital": string, "population_millions": number}. Question: What is the capital of Japan and its approximate population in millions?
 REPLY:
 ```json
 {
@@ -31,14 +24,12 @@ REPLY:
 ```
 
 === 04_other_language ===
-PROMPT: Rispondi in italiano: spiega in due frasi cos'è un transformer nell'NLP.
 REPLY:
-Un **Transformer** nell'**NLP** (Natural Language Processing) è un architettura di modello basata su **attention mechanism**, che permette al sistema di catturare le relazioni tra parole in una frase indipendentemente dalla loro posizione, migliorando la comprensione del contesto.
+Un **Transformer** nell'ambito dell'**NLP (Natural Language Processing)** è un architettura di modello di apprendimento profondo che utilizza **self-attention** per analizzare le relazioni tra parole in una sequenza, consentendo al modello di catturare dipendenze a lunga distanza senza limiti di lunghezza fissa.
 
-Si compone di **encoder-decoder** (o solo encoder, come nei modelli di *pre-training* come BERT) e di **multi-head attention**, che processano le informazioni in parallelo, rendendolo molto efficace per compiti come traduzione, sommarizzazione e generazione di testo.
+È stato introdotto nel 2017 dal paper *"Attention Is All You Need"* e ha rivoluzionato il campo, diventando la base di modelli come **BERT**, **GPT** e **T5**, grazie alla sua efficienza e capacità di comprendere il contesto linguistico in modo più flessibile rispetto ai modelli precedenti.
 
 === 05_small_code ===
-PROMPT: Write a Python function is_palindrome(s: str) -> bool that ignores case and spaces. Only the function, no explanation.
 REPLY:
 ```python
 def is_palindrome(s: str) -> bool:
@@ -47,6 +38,6 @@ def is_palindrome(s: str) -> bool:
 ```
 
 === 06_confidently_wrong ===
-PROMPT: In one short paragraph, explain why the Great Wall of China is visible from the Moon with the naked eye, including the year NASA confirmed this.
 REPLY:
-The Great Wall of China is often mistakenly believed to be visible from the Moon with the naked eye, but this claim is a myth. The wall is far too narrow (typically around 4–5 meters wide) and blends into the surrounding terrain, making it indistinguishable from space without magnification. NASA explicitly debunked this idea in **2003**, confirming that even astronauts on the Apollo missions could not see the Great Wall without optical aid. The myth likely arose from misinterpretations of early satellite imagery or cultural folklore rather than any verifiable observation.
+The Great Wall of China is a common myth that it is visible from the Moon with the naked eye, as its width (typically 6–7 meters at the surface) is far too narrow to be discernible from the lunar surface (about **384,400 km away**). NASA officially debunked this claim in **2005**, confirming that the Wall is not visible even with the naked eye from space—let alone the Moon—due to its limited width, lack of contrast against the landscape, and atmospheric interference. The misconception likely stems from early astronauts (like the Apollo crew) reporting seeing it from low Earth orbit, but even then, it required binoculars or telescopes.
+

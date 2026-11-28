@@ -32,7 +32,7 @@ At 0.0 it stuck to the same short greeting. At 1.5 the wording and length moved.
 
 ## Same code, other model
 
-I only changed `MODEL=llama3.2:latest` for one run of `call.py` and got `Hello.` (`finish_reason: stop`). Looking at the results, the client and the JSON shape stayed the same. Config picks the weights.
+I only changed `MODEL=llama3.2:latest` for one run of `src/call.py` and got `Hello.` (`finish_reason: stop`). Looking at the results, the client and the JSON shape stayed the same. Config picks the weights.
 
 ## src/responses_openai.py
 

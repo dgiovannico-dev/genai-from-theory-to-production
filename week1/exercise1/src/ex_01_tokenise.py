@@ -112,8 +112,6 @@ def main() -> None:
         print(f"  {label:<{width}}{a:>14}{b:>20}")
 
     print("\n" + "=" * 70)
-    print("Done.")
-    print("=" * 70)
 
 
 if __name__ == "__main__":

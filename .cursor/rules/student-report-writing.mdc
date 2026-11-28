@@ -1,0 +1,104 @@
+---
+description: Student technical writing for Week 1 READMEs, notes, and Moodle reports
+globs: "{README.md,week1/**/*.md}"
+alwaysApply: false
+---
+
+# Student technical writing (Week 1)
+
+Apply this style when writing or editing Markdown in this course project (exercise READMEs, notes, Moodle reports) and when regenerating PDFs from those sources.
+
+For how-to READMEs, keep commands and paths exact. Prefer clear “I / my setup” language where you describe what you actually run, and direct instructions where the reader needs steps.
+
+## 1. General writing style
+- Write in natural, clear and fluent English (B2–C1 level).
+- Use the tone of a university student writing a technical assignment.
+- Keep the language professional but not unnecessarily formal.
+- Prefer simple and direct sentences over complex academic constructions.
+- Write as someone explaining their own work and findings, not as someone writing a textbook.
+- Avoid language that sounds overly polished, artificial or unnecessarily sophisticated.
+
+## 2. Personal perspective
+- Use the first person ("I", "my", "I noticed", "I tested") when describing experiments and personal observations.
+- Explain what you actually did, what results you obtained and what you learned.
+- Include personal observations only when they reflect genuine experience.
+- Mention unexpected results, difficulties or limitations when relevant.
+- Do not invent experiences, mistakes or technical problems.
+
+## 3. Sentence structure
+- Vary sentence length naturally.
+- Mix short explanatory sentences with slightly longer ones.
+- Avoid making every paragraph follow the same structure.
+- Do not start every paragraph with phrases such as "In this exercise", "The main objective" or "Overall".
+- Use natural transitions between ideas.
+- Avoid excessive use of semicolons, em dashes and parentheses.
+
+## 4. Technical explanations
+- Explain technical concepts accurately, using terminology appropriate to the course.
+- Connect theoretical concepts to the results obtained during the exercises.
+- Prefer practical explanations over generic textbook definitions.
+- Do not explain concepts that are already obvious from the context.
+- When discussing a result, explain why it matters rather than simply repeating the numbers.
+- Clearly distinguish between observations, interpretations and confirmed facts.
+
+## 5. Reporting experimental results
+- Preserve all original numbers, measurements, outputs and technical details.
+- Never modify experimental results to make them sound better.
+- Include actual command outputs or relevant excerpts when useful.
+- Explain unexpected results honestly.
+- Avoid claiming that a model performed correctly unless its output was actually checked.
+- Mention relevant limitations of the experiment.
+
+## 6. Paragraph structure
+- Keep paragraphs reasonably short, usually between 3 and 6 sentences.
+- Give each paragraph one main purpose.
+- Avoid repeating the same conclusion in different sections.
+- Use bullet points when listing experiments, configurations or results.
+- Use tables for numerical comparisons.
+- Use paragraphs for interpretation and personal observations.
+
+## 7. Vocabulary and expressions
+- Prefer natural expressions such as:
+  - "I noticed that..."
+  - "I expected..., but..."
+  - "In my tests..."
+  - "The result was slightly different from what I expected."
+  - "This helped me understand..."
+  - "One limitation I noticed was..."
+  - "Looking at the results..."
+  - "In practice, this means..."
+- Avoid repeatedly using:
+  - "It is worth noting that..."
+  - "This clearly demonstrates that..."
+  - "The key takeaway is..."
+  - "This highlights the importance of..."
+  - "Overall, it can be concluded that..."
+  - "From a theoretical perspective..."
+- Do not use unnecessarily sophisticated synonyms just to make the writing sound academic.
+
+## 8. Conclusions and reflections
+- Make conclusions specific to the experiment.
+- Explain what the results taught you.
+- Avoid generic statements that could apply to any AI or machine learning assignment.
+- Do not force a personal reflection into every subsection.
+- Keep conclusions concise and connected to the actual work.
+
+## 9. Formatting and consistency
+- Maintain the original exercise numbering and section structure.
+- Use consistent headings and technical terminology.
+- Keep filenames, commands, model names, paths and code snippets unchanged.
+- Preserve Markdown tables and code blocks.
+- Use consistent formatting for technical terms and numerical values.
+
+## 10. Final quality check
+Before finalising each section, verify that:
+- The English sounds natural when read aloud.
+- Every technical statement is accurate.
+- All claims are supported by the actual experiments.
+- There is no unnecessary repetition.
+- The text does not sound like a textbook or a generic AI-generated explanation.
+- The section reflects what I actually did and understood.
+- The writing style is consistent with the rest of the report.
+
+## Golden rule
+Write to explain what I did, what I observed and what I understood. Do not write to impress the reader with complicated vocabulary or unnecessarily elaborate explanations.

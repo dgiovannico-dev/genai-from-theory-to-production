@@ -11,7 +11,7 @@ ENDPOINT="${OPENAI_ENDPOINT:-http://localhost:11434/v1}"
 API_KEY="${OPENAI_API_KEY:-ollama}"
 MODEL="${MODEL:-ministral-3:8b}"
 
-curl -sS --max-time 120 "$ENDPOINT/chat/completions" \
+curl -sS "$ENDPOINT/chat/completions" \
   -H "Authorization: Bearer $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
