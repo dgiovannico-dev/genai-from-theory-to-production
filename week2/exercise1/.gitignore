@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+backend/.venv/
+*.egg-info/
+.pytest_cache/
+data/assistants.json
+data/docs/
+!data/.gitkeep
+!data/docs/.gitkeep
+!data/sample-robot-company.txt

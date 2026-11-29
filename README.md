@@ -10,9 +10,9 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](shared/docker-compose.yml)
 [![Ollama](https://img.shields.io/badge/Ollama-local-000000?style=flat-square)](shared/docker-compose.yml)
 
-Week 1 workspace: tokenize → base vs aligned → local Ministral → OpenAI-compatible calls → EASY-CHATGPT proxy.
+Week 1–2 workspace: tokenize → local models → EASY-CHATGPT → EASY-ASSISTANT (whole-document RAG).
 
-[Shared infra](shared/README.md) · [Exercise 1](week1/exercise1/README.md) · [Exercise 5](week1/exercise5/README.md)
+[Shared infra](shared/README.md) · [W1 Ex5](week1/exercise5/README.md) · [W2 Ex1](week2/exercise1/README.md)
 
 </div>
 
@@ -39,12 +39,14 @@ TRANSFORMERS, LLMS, RAG AND AGENTS - FROM THEORY TO PRODUCTION/
 │   ├── docker-compose.yml
 │   ├── docker/Dockerfile.python
 │   └── scripts/docker-run.sh
-└── week1/
-    ├── exercise1/             # tokenize — src/ · notebooks/ · notes/
-    ├── exercise2/             # base vs aligned
-    ├── exercise3/             # run local model
-    ├── exercise4/             # call the LLM — src/ · scripts/
-    └── exercise5/             # EASY-CHATGPT
+├── week1/
+│   ├── exercise1/             # tokenize
+│   ├── exercise2/             # base vs aligned
+│   ├── exercise3/             # run local model
+│   ├── exercise4/             # call the LLM
+│   └── exercise5/             # EASY-CHATGPT
+└── week2/
+    └── exercise1/             # EASY-ASSISTANT (whole-doc RAG)
 ```
 
 ---

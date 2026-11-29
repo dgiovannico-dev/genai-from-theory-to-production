@@ -1,0 +1,8 @@
+Company: NovaBot Robotics
+Founded: 2019 in Barcelona
+CEO: Marta Puig
+Product: NovaClean-200 — a wheeled indoor cleaning robot for offices and hotels.
+Battery life: about 4 hours per charge.
+Sensors: lidar, bumpers, and a front RGB camera.
+Support email: support@novabot.example
+Known limitation: NovaClean-200 is not waterproof and must not be used outdoors.
