@@ -28,21 +28,49 @@ export async function sendStream(messages, { onMeta, onToken } = {}) {
   let usage = null;
   let finishReason = null;
   let model = null;
+  let gotDone = false;
 
-  await readSseJson(res, (data) => {
-    if (data.type === "meta") {
-      onMeta?.(data.request_echo);
-    } else if (data.type === "token") {
-      full += data.content;
-      onToken?.(full);
-    } else if (data.type === "done") {
-      usage = data.usage;
-      finishReason = data.finish_reason;
-      model = data.model;
-    } else if (data.type === "error") {
-      throw new Error(data.detail || "stream error");
-    }
-  });
+  try {
+    await readSseJson(res, (data) => {
+      if (data.type === "meta") {
+        onMeta?.(data.request_echo);
+      } else if (data.type === "token") {
+        full += data.content;
+        onToken?.(full);
+      } else if (data.type === "done") {
+        gotDone = true;
+        usage = data.usage;
+        finishReason = data.finish_reason;
+        model = data.model;
+      } else if (data.type === "error") {
+        throw new Error(data.detail || "stream error");
+      }
+    });
+  } catch (_streamErr) {
+    // If the stream breaks mid-flight, fall back to one-shot completion.
+    const fallback = await sendBaseline(messages);
+    const fallbackContent = fallback.message.content || "";
+    onToken?.(fallbackContent);
+    return {
+      content: fallbackContent,
+      usage: fallback.usage,
+      finish_reason: fallback.finish_reason,
+      model: fallback.model,
+    };
+  }
+
+  if (!gotDone) {
+    // Defensive fallback: stream ended unexpectedly without terminal event.
+    const fallback = await sendBaseline(messages);
+    const fallbackContent = fallback.message.content || "";
+    onToken?.(fallbackContent);
+    return {
+      content: fallbackContent,
+      usage: fallback.usage,
+      finish_reason: fallback.finish_reason,
+      model: fallback.model,
+    };
+  }
 
   return { content: full, usage, finish_reason: finishReason, model };
 }
