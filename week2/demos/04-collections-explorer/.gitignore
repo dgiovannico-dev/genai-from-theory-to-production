@@ -1,0 +1,14 @@
+**/chroma*/
+*.py[cod]
+*.pyc
+.DS_Store
+.chroma/
+.env
+.env.local
+.venv/
+__pycache__/
+collections-store/
+data/
+persist/
+static/
+venv/

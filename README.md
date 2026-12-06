@@ -46,9 +46,12 @@ TRANSFORMERS, LLMS, RAG AND AGENTS - FROM THEORY TO PRODUCTION/
 │   ├── exercise4/             # call the LLM
 │   └── exercise5/             # EASY-CHATGPT
 └── week2/
-    ├── demos/                 # course demos (embeddings explorer, …)
+    ├── collections-manager/   # Chroma create/insert/query utility
+    ├── demos/                 # course demos (embeddings / collections / RAG)
+    ├── simple-dynamic-rag/    # ingest + top-K threshold chat
     ├── exercise1/             # EASY-ASSISTANT (whole-doc RAG)
-    └── exercise2/             # Embeddings Explorer (no coding)
+    ├── exercise2/             # Embeddings Explorer
+    └── exercise3/             # collections, ingestion, retrieval gate
 ```
 
 ---
