@@ -46,7 +46,9 @@ TRANSFORMERS, LLMS, RAG AND AGENTS - FROM THEORY TO PRODUCTION/
 │   ├── exercise4/             # call the LLM
 │   └── exercise5/             # EASY-CHATGPT
 └── week2/
-    └── exercise1/             # EASY-ASSISTANT (whole-doc RAG)
+    ├── demos/                 # course demos (embeddings explorer, …)
+    ├── exercise1/             # EASY-ASSISTANT (whole-doc RAG)
+    └── exercise2/             # Embeddings Explorer (no coding)
 ```
 
 ---
