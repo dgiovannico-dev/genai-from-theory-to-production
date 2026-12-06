@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EASY-RAG</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <h1>EASY-RAG</h1>
+      <p class="tagline">Many documents · retrieve by meaning · show provenance</p>
+    </div>
+    <div class="controls">
+      <label class="toggle">
+        <input type="checkbox" id="streamToggle" />
+        <span class="toggle-ui" aria-hidden="true"></span>
+        <span class="toggle-label">Stream</span>
+      </label>
+      <span id="healthBadge" class="badge">checking…</span>
+    </div>
+  </header>
+
+  <main class="layout three">
+    <aside class="panel assistant-panel" aria-label="Assistants">
+      <div class="panel-head">
+        <h2>Assistants</h2>
+        <p class="hint">Create one, then upload several docs (pdf / md / txt…)</p>
+      </div>
+
+      <label class="field">
+        <span>Active assistant</span>
+        <select id="assistantSelect">
+          <option value="">— create one first —</option>
+        </select>
+      </label>
+
+      <form id="assistantForm" class="assistant-form">
+        <label class="field">
+          <span>Name</span>
+          <input id="assistantName" type="text" required placeholder="Course notes helper" />
+        </label>
+        <label class="field">
+          <span>System prompt</span>
+          <textarea id="systemPrompt" rows="3" required>You are a careful assistant. Answer only from the provided context. If the context does not contain the answer, say you do not know.</textarea>
+        </label>
+        <label class="field">
+          <span>Prompt template</span>
+          <textarea id="promptTemplate" rows="8" required>Use only the information in the context below to answer the question.
+If the answer is not in the context, say that you do not know.
+
+Context:
+----
+{context}
+----
+Question: {user_input}</textarea>
+        </label>
+        <button type="submit" id="createAssistantBtn">Create assistant</button>
+      </form>
+
+      <form id="documentForm" class="document-form">
+        <label class="field">
+          <span>Documents (multi)</span>
+          <input id="documentInput" type="file" multiple accept=".pdf,.md,.txt,.docx,.html,text/plain,application/pdf" required />
+        </label>
+        <button type="submit" id="uploadBtn">Upload &amp; ingest</button>
+        <p id="documentStatus" class="status-line">No documents uploaded yet.</p>
+        <ul id="documentList" class="doc-list"></ul>
+      </form>
+    </aside>
+
+    <section class="panel chat-panel" aria-label="Chat">
+      <div id="messages" class="messages">
+        <div class="empty-state" id="emptyState">
+          <p class="empty-kicker">Upload 2–3 documents, then ask</p>
+          <p class="empty-copy">Ask something only one file answers — check provenance. Ask something none answer — expect an honest refusal. Watch prompt_tokens stay small.</p>
+        </div>
+      </div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" placeholder="Ask about the uploaded documents…" required></textarea>
+        <div class="composer-actions">
+          <button type="button" id="clearBtn" class="ghost">Clear</button>
+          <button type="submit" id="sendBtn">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel context-panel" aria-label="Context view">
+      <div class="context-head">
+        <h2>Context</h2>
+        <p class="hint">Retrieved chunks + token usage</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-label">Prompt</span>
+          <strong id="promptTokens">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Completion</span>
+          <strong id="completionTokens">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total</span>
+          <strong id="totalTokens">—</strong>
+        </div>
+      </div>
+      <div id="provenancePanel" class="provenance-panel">No retrieval yet.</div>
+      <pre id="contextDump" class="context-dump">No request yet.</pre>
+    </aside>
+  </main>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

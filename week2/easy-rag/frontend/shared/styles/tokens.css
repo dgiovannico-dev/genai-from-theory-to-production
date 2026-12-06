@@ -1,0 +1,26 @@
+:root {
+  --bg: #e8eef6;
+  --bg-deep: #d5e0ee;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-solid: #f7f9fc;
+  --ink: #0b1220;
+  --muted: #5b6b82;
+  --line: rgba(15, 28, 52, 0.1);
+  --line-strong: rgba(15, 28, 52, 0.16);
+  --accent: #1f4bff;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(31, 75, 255, 0.1);
+  --user: #1a2333;
+  --user-ink: #f4f7fb;
+  --assistant: rgba(255, 255, 255, 0.88);
+  --danger: #c0392b;
+  --ok: #0d8a62;
+  --ok-soft: rgba(13, 138, 98, 0.12);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Outfit", system-ui, sans-serif;
+  --display: "Syne", "Outfit", sans-serif;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --blur: 18px;
+}

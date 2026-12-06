@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+.DS_Store
+
+*.egg-info/
+.pytest_cache/
+data/assistants.json
+data/docs/
+data/static/
+!data/.gitkeep
+!data/docs/.gitkeep
+!data/static/.gitkeep
+!data/samples/
+collections-store/
