@@ -79,6 +79,10 @@ class JsonAssistantStore:
         return updated
 
     def _read_index(self) -> list[dict]:
+        if not self._index_path.exists():
+            self._data_dir.mkdir(parents=True, exist_ok=True)
+            self._write_index([])
+            return []
         raw = self._index_path.read_text(encoding="utf-8")
         data = json.loads(raw or "[]")
         if not isinstance(data, list):
