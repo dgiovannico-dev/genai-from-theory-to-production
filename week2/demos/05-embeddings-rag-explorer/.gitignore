@@ -6,5 +6,6 @@
 .venv/
 __pycache__/
 collections-store/
+collections-store-task2/
 static/
 venv/

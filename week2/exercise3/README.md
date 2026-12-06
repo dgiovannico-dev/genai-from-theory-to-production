@@ -23,7 +23,30 @@
 ```bash
 ollama serve
 ollama pull nomic-embed-text
-ollama pull qwen3:1.7b   # or another chat model in .env
+ollama pull qwen3:1.7b   # chat model; llama3.2 also works in .env
 ```
+
+## Document (Task 2)
+
+Same PDF for both strategies (as in the Moodle brief):
+
+```bash
+cd week2/simple-dynamic-rag
+uv run ingest.py docs/transformer-class-notes.pdf --strategy chars --collection bychars
+uv run ingest.py docs/transformer-class-notes.pdf --strategy sections --collection bysections
+```
+
+Class notes on the Transformer (from Vaswani et al.). Extra arXiv PDFs may also sit in `docs/`.
+
+## Task 3 tip
+
+```bash
+cd week2/demos/05-embeddings-rag-explorer
+PERSIST_PATH=../../simple-dynamic-rag/collections-store \
+COLLECTION=bysections \
+uv run embeddings_rag_explorer.py
+```
+
+Then play with `/threshold` on a real vs off-topic question.
 
 Moodle PDF (local, gitignored): `week2/report/w2-ex3-report.pdf`.
